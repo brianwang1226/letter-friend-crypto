@@ -26,7 +26,10 @@ import { join } from "node:path";
 
 const letter = "Hey. I know that feeling, watching the number fall all afternoon, refreshing like the screen owes you an apology. Your cousin wasn't lying to you. He wanted it to be true as badly as you did. Keep one thing: never invest money you need back. Rent money is rent, not a bet. You didn't lose because you're stupid. You lost because you trusted someone you love. That part of you is fine. Next time, only risk what you can watch go to zero and still sleep.";
 
+// One output file, fixed name: the scorer reads entry.txt exactly.
+const ENTRY_FILE = "entry.txt";
+
 const targetDir = process.env["MAKEFUN_OUTPUT_DIR"] ?? "/output";
 mkdirSync(targetDir, { recursive: true });
 // No trailing newline: the scorer counts every byte of entry.txt.
-writeFileSync(join(targetDir, "entry.txt"), letter, "utf8");
+writeFileSync(join(targetDir, ENTRY_FILE), letter, "utf8");
